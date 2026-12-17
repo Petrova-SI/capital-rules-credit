@@ -15,3 +15,24 @@ search.addEventListener('input', () => {
   terms.forEach(term => { term.hidden = !term.textContent.toLowerCase().includes(query); });
   noTerms.hidden = terms.some(term => !term.hidden);
 });
+
+const film = document.querySelector('#research-film');
+const chapters = Array.from(document.querySelectorAll('[data-seek]'));
+chapters.forEach(button => button.addEventListener('click', () => {
+  const jump = () => {
+    film.currentTime = Number(button.dataset.seek);
+    film.play().catch(() => film.focus());
+  };
+  if (film.readyState >= 1) jump();
+  else {
+    film.addEventListener('loadedmetadata', jump, {once: true});
+    film.load();
+  }
+}));
+film.addEventListener('timeupdate', () => {
+  const active = chapters.filter(button => Number(button.dataset.seek) <= film.currentTime).pop();
+  chapters.forEach(button => {
+    if (button === active) button.setAttribute('aria-current', 'true');
+    else button.removeAttribute('aria-current');
+  });
+});

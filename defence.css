@@ -1,0 +1,23 @@
+.authors-section{padding-block:clamp(38px,6vw,84px);scroll-margin-top:88px}
+.authors-section>h2,.home-feedback h2{font:500 clamp(32px,4.2vw,56px)/1.08 var(--display);letter-spacing:-.045em;margin:0 0 28px}
+.author-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.1vw,30px)}
+.author-card{display:flex;flex-direction:column;background:#faf9f2;border:1px solid var(--line);min-width:0}
+.author-card img{width:100%;height:auto;aspect-ratio:600/730;object-fit:cover;display:block}
+.author-copy{display:flex;flex-direction:column;flex:1;padding:clamp(16px,2vw,26px)}
+.author-copy h3{font:500 clamp(22px,2.2vw,32px)/1.13 Georgia,serif;letter-spacing:-.03em;margin:0 0 12px}
+.author-copy p{font-size:15px;line-height:1.55;margin:0 0 18px}
+.author-copy .affiliation{font-size:13px;color:#466058;border-block:1px solid var(--line);padding:12px 0}
+.author-copy .voice-credit{margin:auto 0 0;font-size:13px;color:#26564d}
+.author-copy .voice-credit b{font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+.home-feedback{background:#e2ebdb;padding-block:44px}.home-feedback p{max-width:57ch}
+.research-content>section,[id^="r"]{scroll-margin-top:90px}
+.research-hero h1{font:500 clamp(42px,5.3vw,74px)/1.03 Georgia,serif;letter-spacing:-.045em}
+.research-content .study-heading{margin-top:clamp(26px,4vw,48px)}
+.study-conclusion{margin-top:24px}.study-conclusion a{color:#d9ef77}
+#research-film{width:100%;height:auto;aspect-ratio:16/9}
+.film-chapters{display:flex;flex-wrap:wrap;gap:6px;padding:14px 0 20px}
+.film-chapters button span{font-family:var(--mono);color:#286d5c}
+.film-chapters button[aria-current="true"]{background:var(--ink);color:var(--paper)}.film-chapters button[aria-current="true"] span{color:var(--lime)}
+@media(max-width:720px){.author-list{grid-template-columns:1fr}.author-card{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:start}.author-copy{padding:14px}.author-copy h3{font-size:22px}.author-card img{height:100%;object-position:center 25%}}
+@media(max-width:490px){.author-card{display:flex}.author-card img{height:auto;aspect-ratio:1.22}.author-copy{padding:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
